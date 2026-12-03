@@ -26,6 +26,11 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/quizzes/$(quizId)).data.ownerId == request.auth.uid;
     }
 
+    function ownsQuizAfter(quizId) {
+      return signedIn()
+        && getAfter(/databases/$(database)/documents/quizzes/$(quizId)).data.ownerId == request.auth.uid;
+    }
+
     function validProfile() {
       return request.resource.data.keys().hasOnly([
           'nickname', 'gender', 'avatar', 'avatarStyle', 'acceptedTermsAt', 'termsVersion',
@@ -112,7 +117,7 @@ service cloud.firestore {
 
       match /answerKeys/{keyId} {
         allow get, list: if ownsQuiz(quizId);
-        allow create: if ownsQuiz(quizId)
+        allow create: if ownsQuizAfter(quizId)
           && !isBanned()
           && keyId == 'private'
           && request.resource.data.keys().hasOnly(['answers', 'createdAt'])
@@ -120,6 +125,8 @@ service cloud.firestore {
           && request.resource.data.answers is list
           && request.resource.data.answers.size() >= 1
           && request.resource.data.answers.size() <= 15
+          && request.resource.data.answers.size()
+            == getAfter(/databases/$(database)/documents/quizzes/$(quizId)).data.questions.size()
           && request.resource.data.createdAt == request.time;
         allow update: if false;
         allow delete: if isAdmin() || (!isBanned() && ownsQuiz(quizId));
