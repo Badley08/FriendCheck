@@ -1,0 +1,18 @@
+.settings-page .page-topbar { margin-bottom: 23px; }
+.settings-card { margin-bottom: 15px; padding: 23px; border-radius: 19px; }
+.settings-section-head { display: flex; align-items: flex-start; gap: 12px; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
+.settings-icon { width: 37px; height: 37px; flex: 0 0 auto; }
+.settings-section-head h2 { margin: 2px 0 4px; font-size: 15px; }
+.settings-section-head p { margin: 0; font-size: 11px; }
+.settings-form { display: grid; max-width: 540px; gap: 8px; padding-top: 12px; }
+.settings-form > .field-label { margin-top: 8px; }
+.compact-head { margin: 17px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); border-bottom: 0; }
+.toggle-line { display: flex; align-items: center; gap: 9px; color: #bac8d9; font-size: 11px; }
+.settings-save { justify-self: start; margin-top: 9px; }
+.legal-link-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 17px 0; }
+.legal-link-list a { display: flex; min-height: 42px; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; color: #a9c8e9; font-size: 10px; text-decoration: none; }
+.legal-link-list a:hover { border-color: rgba(95, 169, 245, .35); background: rgba(255,255,255,.025); }
+.delete-account { margin-top: 2px; }
+.delete-confirm { display: grid; max-width: 540px; gap: 9px; margin-top: 15px; padding: 15px; border: 1px solid rgba(255, 123, 131, .2); border-radius: 14px; background: rgba(255, 94, 105, .055); }
+.delete-confirm > p { margin: 0; color: #e2a8ad; font-size: 11px; }
+.delete-confirm-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }

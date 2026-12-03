@@ -1,0 +1,95 @@
+@media (max-width: 1100px) {
+  .quiz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .welcome-art { margin-right: -6%; transform: scale(.88); }
+}
+
+@media (max-width: 800px) {
+  .app-shell { display: block; }
+  .sidebar { display: none; }
+  .page-content { padding: calc(29px + env(safe-area-inset-top, 0px)) 22px calc(108px + env(safe-area-inset-bottom, 0px)); }
+  .mobile-nav { position: fixed; z-index: 10; right: auto; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); left: 50%; display: flex; width: min(440px, calc(100vw - 24px)); justify-content: space-around; padding: 7px; border: 1px solid rgba(226, 239, 255, .2); border-radius: 999px; background: linear-gradient(145deg, rgba(255, 255, 255, .13), rgba(20, 30, 47, .56) 42%, rgba(7, 13, 25, .48)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), inset 0 -12px 24px rgba(255, 255, 255, .035), 0 18px 44px rgba(0, 0, 0, .44); -webkit-backdrop-filter: blur(32px) saturate(210%); backdrop-filter: blur(32px) saturate(210%); -webkit-transform: translateX(-50%) translateZ(0); transform: translateX(-50%) translateZ(0); }
+  .mobile-nav button { min-width: 0; min-height: 51px; flex: 1; flex-direction: column; justify-content: center; gap: 3px; padding: 3px 8px; border-radius: 999px; font-size: 9px; }
+  .mobile-nav button.active { border-color: rgba(235, 246, 255, .26); color: #f5faff; background: linear-gradient(145deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .065)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .48), inset 0 -7px 12px rgba(255, 255, 255, .035), 0 5px 16px rgba(0, 0, 0, .18); }
+  .mobile-nav button.active svg { color: #a9d8ff; }
+  .mobile-nav button:focus-visible { outline: 2px solid rgba(162, 211, 255, .86); outline-offset: -3px; }
+  .welcome-card { min-height: 250px; padding: 28px; }
+  .welcome-art { width: 190px; flex-basis: 190px; margin-right: -9%; transform: scale(.8); }
+  .editor-layout { grid-template-columns: minmax(0, 1fr) 220px; }
+  .editor-main { padding: 19px; }
+}
+
+@media (max-width: 620px) {
+  .auth-page { justify-content: flex-start; padding: calc(90px + env(safe-area-inset-top, 0px)) 15px 25px; }
+  .auth-brand { top: calc(19px + env(safe-area-inset-top, 0px)); left: 18px; }
+  .auth-card, .setup-card { padding: 25px 20px; border-radius: 21px; }
+  .setup-card h1 { font-size: 1.9rem; }
+  .page-content { padding: calc(25px + env(safe-area-inset-top, 0px)) 16px calc(108px + env(safe-area-inset-bottom, 0px)); }
+  .page-topbar { margin-bottom: 21px; }
+  .page-topbar h1 { font-size: 1.9rem; }
+  .welcome-card { min-height: 250px; padding: 24px 21px; }
+  .welcome-copy { max-width: 100%; }
+  .welcome-copy h2 { font-size: 2.5rem; }
+  .welcome-copy p { max-width: 310px; font-size: 11px; }
+  .welcome-art { position: absolute; right: -79px; bottom: -34px; width: 190px; opacity: .33; transform: scale(.8); }
+  .welcome-kicker { max-width: 230px; font-size: 8px; }
+  .section-heading { align-items: center; margin-top: 28px; }
+  .section-heading h2 { font-size: 18px; }
+  .section-heading > .button { min-height: 37px; padding: 0 10px; font-size: 10px; }
+  .quiz-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .topic-grid { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .topic-card { min-height: 78px; }
+  .topic-heading { align-items: flex-start; }
+  .topic-heading > p { max-width: 120px; text-align: right; }
+  .quiz-card { padding: 16px; }
+  .quiz-card-top { margin-bottom: 12px; }
+  .quiz-description { min-height: auto; margin-bottom: 12px; }
+  .empty-state { min-height: 210px; padding: 22px 17px; }
+  .editor-layout { display: flex; flex-direction: column; }
+  .editor-main { width: 100%; padding: 17px 14px; }
+  .editor-aside { position: static; width: 100%; flex-direction: column-reverse; gap: 4px; }
+  .editor-tip { display: none; }
+  .editor-heading { margin-bottom: 18px; }
+  .editor-heading p { font-size: 11px; }
+  .question-editor { padding: 13px 11px; }
+  .runner-card { border-radius: 19px; }
+  .shared-quiz-page { padding: calc(17px + env(safe-area-inset-top, 0px)) 11px calc(30px + env(safe-area-inset-bottom, 0px)); }
+  .shared-brand { margin-bottom: 15px; }
+  .runner-progress { gap: 8px; font-size: 9px; }
+  .runner-question { padding: 14px 12px; }
+  .runner-question h2 { font-size: 14px; }
+  .results-heading { align-items: flex-start; }
+  .results-count { min-width: 62px; padding: 10px; }
+  .privacy-cleanup { align-items: flex-start; flex-wrap: wrap; padding: 14px; }
+  .privacy-cleanup > div { min-width: calc(100% - 52px); }
+  .privacy-cleanup .button { width: 100%; }
+  .settings-card { padding: 17px 14px; }
+  .settings-page .page-topbar { align-items: flex-start; gap: 9px; }
+  .settings-page .page-topbar > div { min-width: 0; }
+  .settings-page .page-topbar p { max-width: 205px; font-size: 11px; }
+  .settings-logout { min-height: 38px; flex: 0 0 auto; gap: 5px; padding: 0 9px; font-size: 10px; white-space: nowrap; }
+  .legal-link-list { grid-template-columns: minmax(0, 1fr); padding-bottom: 13px; }
+  .settings-save { width: 100%; }
+  .share-modal { padding: 25px 16px 20px; }
+  .share-modal h2 { font-size: 20px; }
+  .share-url { align-items: stretch; }
+  .share-url > span { align-self: center; font-size: 9px; }
+  .share-url .button { padding: 0 9px; font-size: 10px; }
+  .mail-share { flex-direction: column; }
+  .mail-share .button { width: 100%; }
+  .toast-message { right: 12px; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); left: 12px; max-width: none; font-size: 11px; }
+  .text-input, .input-wrap input { font-size: 16px; }
+}
+
+@media (max-width: 380px) {
+  .welcome-copy h2 { font-size: 2.2rem; }
+  .welcome-copy p { max-width: 250px; }
+  .welcome-art { right: -106px; opacity: .25; }
+  .section-heading > .button { gap: 5px; padding: 0 8px; }
+  .mobile-nav button { min-width: 58px; }
+  .settings-logout { gap: 4px; padding: 0 7px; font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

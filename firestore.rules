@@ -1,0 +1,183 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'karlluberisse1308@gmail.com',
+          'karlito2best@gmail.com'
+        ];
+    }
+
+    function isBanned() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isBanned == true;
+    }
+
+    function ownsQuiz(quizId) {
+      return signedIn()
+        && get(/databases/$(database)/documents/quizzes/$(quizId)).data.ownerId == request.auth.uid;
+    }
+
+    function validProfile() {
+      return request.resource.data.keys().hasOnly([
+          'nickname', 'gender', 'avatar', 'avatarStyle', 'acceptedTermsAt', 'termsVersion',
+          'privacyVersion', 'analyticsConsent', 'isBanned'
+        ])
+        && request.resource.data.keys().hasAll([
+          'nickname', 'gender', 'avatar', 'acceptedTermsAt', 'termsVersion',
+          'privacyVersion', 'analyticsConsent', 'isBanned'
+        ])
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() >= 2
+        && request.resource.data.nickname.size() <= 24
+        && request.resource.data.gender in ['woman', 'man', 'prefer_not_to_say']
+        && request.resource.data.avatar in ['blue', 'violet', 'coral', 'mint', 'gold', 'pink']
+        && (!request.resource.data.keys().hasAny(['avatarStyle'])
+          || request.resource.data.avatarStyle in ['person', 'cat', 'fox', 'robot', 'alien', 'spark'])
+        && request.resource.data.acceptedTermsAt == request.time
+        && request.resource.data.termsVersion == '1.0'
+        && request.resource.data.privacyVersion == '1.0'
+        && request.resource.data.analyticsConsent is bool
+        && request.resource.data.isBanned == false;
+    }
+
+    function validQuiz() {
+      return request.resource.data.keys().hasOnly([
+          'ownerId', 'title', 'description', 'questions', 'status', 'createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'ownerId', 'title', 'description', 'questions', 'status', 'createdAt'
+        ])
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 70
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 180
+        && request.resource.data.questions is list
+        && request.resource.data.questions.size() >= 1
+        && request.resource.data.questions.size() <= 15
+        && request.resource.data.status == 'open'
+        && request.resource.data.createdAt == request.time;
+    }
+
+    match /users/{uid} {
+      allow get: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow list: if isAdmin();
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && !isBanned()
+        && validProfile();
+      allow update: if (isAdmin()
+        && uid != request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isBanned'])
+          && request.resource.data.isBanned is bool)
+        || (signedIn()
+          && request.auth.uid == uid
+          && !isBanned()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'nickname', 'gender', 'avatar', 'avatarStyle', 'analyticsConsent'
+          ])
+          && request.resource.data.isBanned == resource.data.isBanned);
+      allow delete: if isAdmin() || (signedIn() && request.auth.uid == uid);
+    }
+
+    match /quizzes/{quizId} {
+      allow get: if resource.data.status == 'open'
+        || (signedIn() && resource.data.ownerId == request.auth.uid)
+        || isAdmin();
+      allow list: if isAdmin() || (signedIn() && resource.data.ownerId == request.auth.uid);
+      allow create: if signedIn() && !isBanned() && validQuiz();
+      allow update: if isAdmin()
+        || (signedIn()
+          && !isBanned()
+          && resource.data.ownerId == request.auth.uid
+          && (
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'title', 'description', 'questions'
+            ])
+            || (resource.data.status == 'open'
+              && request.resource.data.status == 'closed'
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']))
+          ));
+      allow delete: if isAdmin() || (!isBanned() && ownsQuiz(quizId));
+
+      match /answerKeys/{keyId} {
+        allow get, list: if ownsQuiz(quizId);
+        allow create: if ownsQuiz(quizId)
+          && !isBanned()
+          && keyId == 'private'
+          && request.resource.data.keys().hasOnly(['answers', 'createdAt'])
+          && request.resource.data.keys().hasAll(['answers', 'createdAt'])
+          && request.resource.data.answers is list
+          && request.resource.data.answers.size() >= 1
+          && request.resource.data.answers.size() <= 15
+          && request.resource.data.createdAt == request.time;
+        allow update: if false;
+        allow delete: if isAdmin() || (!isBanned() && ownsQuiz(quizId));
+      }
+
+      match /responses/{responseId} {
+        allow get, list: if isAdmin() || ownsQuiz(quizId);
+        allow create: if get(/databases/$(database)/documents/quizzes/$(quizId)).data.status == 'open'
+          && !isBanned()
+          && request.resource.data.keys().hasOnly(['nickname', 'answers', 'createdAt'])
+          && request.resource.data.keys().hasAll(['nickname', 'answers', 'createdAt'])
+          && request.resource.data.nickname is string
+          && request.resource.data.nickname.size() >= 2
+          && request.resource.data.nickname.size() <= 32
+          && request.resource.data.answers is list
+          && request.resource.data.answers.size() == get(/databases/$(database)/documents/quizzes/$(quizId)).data.questions.size()
+          && request.resource.data.createdAt == request.time;
+        allow update: if false;
+        allow delete: if isAdmin() || (!isBanned() && ownsQuiz(quizId));
+      }
+    }
+
+    match /reports/{reportId} {
+      allow create: if signedIn()
+        && !isBanned()
+        && request.resource.data.keys().hasOnly([
+          'targetType', 'targetId', 'reason', 'reporterId', 'status', 'createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'targetType', 'targetId', 'reason', 'reporterId', 'status', 'createdAt'
+        ])
+        && request.resource.data.targetType in ['quiz', 'user']
+        && request.resource.data.targetId is string
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() >= 5
+        && request.resource.data.reason.size() <= 300
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.createdAt == request.time
+        && (request.resource.data.targetType == 'quiz'
+          ? exists(/databases/$(database)/documents/quizzes/$(request.resource.data.targetId))
+          : exists(/databases/$(database)/documents/users/$(request.resource.data.targetId)));
+      allow get, list: if isAdmin()
+        || (signedIn() && resource.data.reporterId == request.auth.uid);
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['open', 'reviewed'];
+      allow delete: if isAdmin()
+        || (signedIn() && resource.data.reporterId == request.auth.uid);
+    }
+
+    match /adminAccess/{documentId} {
+      allow get, list: if isAdmin();
+      allow write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

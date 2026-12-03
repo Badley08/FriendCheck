@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070d18">
+    <title>Politique de confidentialité — FriendCheck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./legal.css">
+  </head>
+  <body><main>
+    <a class="back" href="/">← Retour à FriendCheck</a>
+    <p>Dernière mise à jour : 2 décembre 2026 · Version 1.0</p>
+    <h1>Politique de confidentialité</h1>
+    <h2>Qui traite les données ?</h2>
+    <p>Le responsable de FriendCheck est Luberisse Karl. Tu peux le joindre à <a href="mailto:karlluberisse1308@gmail.com">karlluberisse1308@gmail.com</a> ou <a href="mailto:karlito2best@gmail.com">karlito2best@gmail.com</a>. FriendCheck utilise Firebase Authentication et Cloud Firestore, fournis par Google, pour les comptes et les données de l’application. Le site est prévu pour Cloudflare Pages. Google Fonts fournit les polices web utilisées par l’interface.</p>
+    <h2>Données traitées</h2>
+    <ul>
+      <li><strong>Compte :</strong> adresse courriel et identifiant Firebase nécessaires à la connexion, ainsi que le pseudo, le genre choisi (femme, homme ou préférence de ne pas répondre) et l’avatar enregistrés dans le profil. Firebase Authentication conserve aussi la session de connexion dans le navigateur.</li>
+      <li><strong>Quiz :</strong> titre, description, questions, choix et clé des bonnes réponses. La clé est séparée des données publiques du quiz et n’est accessible qu’à son créateur.</li>
+      <li><strong>Réponses :</strong> pseudo fourni par le participant et choix de réponses. Ces informations sont visibles par le créateur du quiz.</li>
+      <li><strong>Signalements :</strong> identifiant de l’auteur, cible et motif du signalement, accessibles à l’équipe de modération.</li>
+      <li><strong>Mesure d’audience :</strong> événements de navigation et de création de quiz sont envoyés à Google Tag Manager / Google Analytics uniquement après consentement facultatif. Aucun courriel, pseudo, contenu de quiz ou réponse ne doit être transmis comme paramètre d’analytique.</li>
+      <li><strong>Chargement des polices :</strong> le navigateur contacte Google Fonts, qui peut recevoir des données techniques comme l’adresse IP et les en-têtes de requête.</li>
+    </ul>
+    <h2>Pourquoi et sur quelle base ?</h2>
+    <p>Les données de compte et de quiz servent à fournir les fonctionnalités demandées, protéger le service et traiter les signalements. La mesure d’audience facultative est activée uniquement après consentement; ce choix peut être modifié dans les réglages. Le fondement juridique précis et les éventuelles obligations locales doivent être confirmés avant le lancement.</p>
+    <h2>Durées et suppression</h2>
+    <p>Les réponses et pseudos de participants restent dans Firestore jusqu’à ce que le créateur choisisse « J’ai vu les réponses », ce qui supprime le quiz, sa clé privée et toutes les réponses associées. Il n’existe pas actuellement de suppression automatique par date. Le profil et l’adresse courriel restent associés au compte tant qu’il existe. La suppression du compte tente également d’effacer les quiz créés et les signalements envoyés. Le choix de consentement analytique est aussi mémorisé dans le stockage local du navigateur. Les copies techniques temporaires, journaux de sécurité ou sauvegardes des fournisseurs peuvent subsister pendant leurs délais propres.</p>
+    <h2>Choix et droits</h2>
+    <p>Tu peux modifier ton pseudo, ton genre, ton avatar et ton choix d’analytique dans les réglages, ou demander la suppression du compte. Selon ta juridiction, tu peux aussi avoir des droits d’accès, de rectification, d’effacement, de limitation ou de plainte. Adresse toute demande à <a href="mailto:karlluberisse1308@gmail.com">karlluberisse1308@gmail.com</a> ou <a href="mailto:karlito2best@gmail.com">karlito2best@gmail.com</a>.</p>
+    <h2>Sécurité et partage</h2>
+    <p>Les règles Firestore limitent l’accès aux profils, réponses et clés de réponses. Un quiz actif est consultable avec son lien de partage; ne diffuse pas un lien si le contenu doit rester confidentiel. Aucun système n’est infaillible et aucun service ne peut garantir une sécurité absolue.</p>
+    <h2>Enfants et changements</h2>
+    <p>Le service n’est pas destiné aux personnes qui ne peuvent pas légalement consentir à son utilisation dans leur juridiction. Les modalités d’âge et de consentement parental doivent être fixées par le propriétaire avant le lancement. Cette politique sera mise à jour si les pratiques changent.</p>
+    <p><a href="/legal/terms.html">Conditions d’utilisation</a> · <a href="/legal/dmca.html">Avis de droits d’auteur</a></p>
+  </main></body>
+</html>

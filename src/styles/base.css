@@ -1,0 +1,94 @@
+:root {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #eef4ff;
+  background: #070d18;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  --font-display: "Manrope", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text: #eef4ff;
+  --muted: #91a1b9;
+  --faint: #718198;
+  --blue: #007BFF;
+  --blue-bright: #43a1ff;
+  --blue-soft: rgba(22, 135, 255, 0.15);
+  --glass: rgba(16, 29, 48, 0.72);
+  --glass-strong: rgba(18, 33, 54, 0.92);
+  --line: rgba(194, 216, 255, 0.1);
+  --line-bright: rgba(194, 216, 255, 0.18);
+  --green: #63d7aa;
+  --red: #ff7b83;
+  --radius: 22px;
+  font-size: 15px;
+}
+
+* { box-sizing: border-box; }
+
+html { min-width: 320px; min-height: 100%; background: #070d18; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 10% -15%, rgba(0, 94, 210, 0.21), transparent 38rem),
+    radial-gradient(ellipse at 95% 35%, rgba(54, 93, 171, 0.1), transparent 36rem),
+    #070d18;
+}
+
+body, button, input, select, textarea { font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button { color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #68b3ff;
+  outline-offset: 3px;
+}
+
+a { color: #7cbcff; }
+svg { display: block; flex: 0 0 auto; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { font-family: var(--font-display); color: var(--text); }
+h1 { margin-bottom: 10px; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.12; letter-spacing: -0.055em; font-weight: 750; }
+h2 { letter-spacing: -0.035em; }
+p { color: var(--muted); line-height: 1.65; }
+#app { min-height: 100svh; }
+
+.glass-panel {
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(20, 36, 58, 0.84), rgba(11, 21, 36, 0.76));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22), inset 0 1px rgba(255, 255, 255, 0.035);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  backdrop-filter: blur(24px) saturate(145%);
+}
+
+.brand { display: inline-flex; align-items: center; gap: 11px; color: var(--text); text-decoration: none; font-family: var(--font-display); font-size: 15px; font-weight: 780; letter-spacing: -0.04em; }
+.brand small, .boot-brand small { display: block; margin-top: 1px; color: #8292aa; font-family: "DM Sans", sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.025em; }
+.brand-mark { display: grid; width: 40px; height: 40px; place-items: center; color: white; border: 1px solid rgba(255,255,255,.25); border-radius: 14px; background: linear-gradient(145deg, #39a2ff, #0861d6 70%); box-shadow: 0 7px 22px rgba(0, 111, 235, .35), inset 0 1px rgba(255,255,255,.38); }
+.eyebrow { display: inline-flex; align-items: center; gap: 7px; color: #86bfff; font-size: 10px; font-weight: 750; letter-spacing: .14em; }
+.muted { color: var(--muted); }
+
+.button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 9px; padding: 0 16px; border: 1px solid transparent; border-radius: 13px; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; transition: background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.button:hover:not(:disabled) { transform: translateY(-1px); }
+.button:active:not(:disabled) { transform: translateY(0); }
+.button:disabled { opacity: .58; cursor: not-allowed; }
+.button-primary { color: white; border-color: rgba(135, 197, 255, .28); background: linear-gradient(135deg, #007BFF, #0664db); box-shadow: 0 8px 22px rgba(0, 108, 236, .22), inset 0 1px rgba(255,255,255,.18); }
+.button-primary:hover:not(:disabled) { background: linear-gradient(135deg, #3197ff, #1474e8); box-shadow: 0 10px 28px rgba(0,108,236,.33); }
+.button-outline { color: #dceaff; border-color: var(--line-bright); background: rgba(255,255,255,.025); }
+.button-outline:hover:not(:disabled) { border-color: rgba(100, 177, 255, .55); background: rgba(36, 110, 190, .12); }
+.button-soft { color: #9dcfff; border-color: rgba(55, 144, 255, .14); background: rgba(34, 119, 213, .12); }
+.button-light { color: #10233b; background: #f0f7ff; box-shadow: 0 6px 20px rgba(0, 0, 0, .13); }
+.button-light:hover:not(:disabled) { background: white; }
+.button-google { width: 100%; color: #eaf3ff; border-color: var(--line-bright); background: rgba(255,255,255,.035); }
+.button-google:hover:not(:disabled) { background: rgba(255,255,255,.075); }
+.button-google svg { width: 18px; height: 18px; }
+.button-small { min-height: 36px; gap: 7px; padding: 0 11px; border-radius: 10px; font-size: 11px; }
+.button-quiet { min-height: 36px; color: var(--muted); background: transparent; }
+.button-danger { color: #1d080b; background: #ff9a9f; }
+.button-danger-outline { color: #ff9aa1; border-color: rgba(255, 105, 117, .28); background: rgba(255, 105, 117, .07); }
+.button-danger-outline:hover:not(:disabled) { border-color: rgba(255, 105, 117, .6); background: rgba(255, 105, 117, .14); }
+.icon-button { display: inline-grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; padding: 0; border: 1px solid transparent; border-radius: 11px; color: var(--muted); background: transparent; cursor: pointer; transition: .2s ease; }
+.icon-button:hover { color: var(--text); border-color: var(--line); background: rgba(255,255,255,.055); }
+.danger-icon:hover { color: var(--red); }
